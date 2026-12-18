@@ -18,7 +18,7 @@ Drop validators directly into `TextFormField.validator` — no `BuildContext`, n
 | Feature | Standard Flutter | `best_form_validator` |
 |---------|------------------|-----------------------|
 | Phone regex | Write your own | Built-in 52 countries 🌍 |
-| Local number formats | Manual conversion | Auto-normalized ✅ |
+| Local number formats | Manual conversion | Auto-normalized for supported regions |
 | Async startup | N/A | Zero-init (synchronous) 🚀 |
 | Translations | Manual `if-else` | 25 languages built-in |
 | Chaining validators | Nested callbacks | `MultiValidator([...])` |
@@ -171,7 +171,14 @@ String intl = Validators.normalizePhone('03001234567', 'PK');
 // → '+923001234567'
 ```
 
-**Supported countries (52):** US, CA, GB, UK, FR, DE, IN, AU, BR, CN, JP, MX, RU, ZA, NG, EG, KE, GH, SA, AE, IT, ES, SE, NO, FI, DK, NL, BE, CH, AT, PT, GR, TR, IR, PK, BD, LK, TH, MY, SG, ID, PH, VN, KR, HK, TW, NZ, AF, AL, DZ, AR, AZ, BH
+**Which phone format should I collect?** Use a number with a leading `+` and country calling code for any supported region. Pass the two-letter region separately. The validator removes spaces, parentheses and hyphens before matching.
+
+| Accepted input | Region codes |
+|---|---|
+| Local or international | AF, AL, AT, AU, BD, BE, CA, CH, DE, DK, DZ, EG, FI, FR, GB, GH, GR, ID, IN, IR, IT, KE, LK, MY, NG, NL, NO, NZ, PK, PT, SE, TH, TR, UK, US, VN, ZA |
+| International only | AE, AR, AZ, BH, BR, CN, ES, HK, JP, KR, MX, PH, RU, SA, SG, TW |
+
+`GB` and `UK` refer to the same region. Prefer `GB` when using an ISO country picker. For example, a Japanese number needs the `+81` prefix because `JP` has no local conversion rule.
 
 ```dart
 TextFormField(

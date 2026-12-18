@@ -1,9 +1,7 @@
 name: best_form_validator
 description: >-
-  Zero-initialization Flutter form validation: email, url, phone (52 countries,
-  local & international formats), password strength, Unicode names, age,
-  date, strict time, credit card (Luhn), IBAN (MOD-97), MultiValidator
-  chaining, and 25-language localization.
+  Flutter validators for email, international phone numbers, Unicode names,
+  dates, passwords, credit cards and IBANs, with messages in 25 languages.
 version: 1.4.2
 homepage: https://github.com/greelogix/best_form_validator
 repository: https://github.com/greelogix/best_form_validator
