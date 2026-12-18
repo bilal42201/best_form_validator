@@ -832,6 +832,40 @@ void main() {
   group('PhoneInputFormatter', () {
     final formatter = PhoneInputFormatter();
 
+    test('keeps the caret after a digit inserted in the middle', () {
+      final result = formatter.formatEditUpdate(
+        const TextEditingValue(text: '123 456'),
+        const TextEditingValue(
+          text: '123 9456',
+          selection: TextSelection.collapsed(offset: 5),
+        ),
+      );
+      expect(result.text, '123 945 6');
+      expect(result.selection, const TextSelection.collapsed(offset: 5));
+    });
+
+    test('maps both ends of a reversed selection across punctuation', () {
+      final result = formatter.formatEditUpdate(
+        TextEditingValue.empty,
+        const TextEditingValue(
+          text: '+12-3456',
+          selection: TextSelection(baseOffset: 6, extentOffset: 3),
+        ),
+      );
+      expect(result.text, '+123 456');
+      expect(result.selection,
+          const TextSelection(baseOffset: 6, extentOffset: 3));
+    });
+
+    test('leaves active IME composition untouched', () {
+      const composing = TextEditingValue(
+        text: '1234',
+        composing: TextRange(start: 2, end: 4),
+      );
+      expect(formatter.formatEditUpdate(TextEditingValue.empty, composing),
+          composing);
+    });
+
     TextEditingValue format(String text) => formatter.formatEditUpdate(
           TextEditingValue.empty,
           TextEditingValue(text: text),
