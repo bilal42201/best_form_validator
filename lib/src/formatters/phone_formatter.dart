@@ -17,12 +17,13 @@ class PhoneInputFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(
       TextEditingValue oldValue, TextEditingValue newValue) {
-    if (newValue.text.isEmpty) {
+    if (newValue.text.isEmpty || !newValue.composing.isCollapsed) {
       return newValue;
     }
 
     // Remove any non-digit/non-plus characters.
-    final sanitizedText = newValue.text.replaceAll(RegExp(r'[^\d+]'), '');
+    final ignored = RegExp(r'[^\d+]');
+    final sanitizedText = newValue.text.replaceAll(ignored, '');
 
     // Basic spacing logic: "+XXX XXX XXX XXX"
     final buffer = StringBuffer();
@@ -45,9 +46,30 @@ class PhoneInputFormatter extends TextInputFormatter {
     }
 
     final formattedStr = buffer.toString();
+    // Preserve the number of significant characters before each endpoint.
+    int mapOffset(int offset) {
+      if (offset < 0 || offset >= newValue.text.length) {
+        return formattedStr.length;
+      }
+      final prefix = newValue.text.substring(0, offset);
+      var remaining = prefix.replaceAll(ignored, '').length;
+      var position = 0;
+      while (remaining > 0 && position < formattedStr.length) {
+        if (formattedStr[position] != ' ') remaining--;
+        position++;
+      }
+      if (prefix.endsWith(' ') && formattedStr.startsWith(' ', position)) {
+        position++;
+      }
+      return position;
+    }
+
     return TextEditingValue(
       text: formattedStr,
-      selection: TextSelection.collapsed(offset: formattedStr.length),
+      selection: newValue.selection.copyWith(
+        baseOffset: mapOffset(newValue.selection.baseOffset),
+        extentOffset: mapOffset(newValue.selection.extentOffset),
+      ),
     );
   }
 }
