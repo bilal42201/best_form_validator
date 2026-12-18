@@ -853,7 +853,8 @@ void main() {
         ),
       );
       expect(result.text, '+123 456');
-      expect(result.selection, const TextSelection(baseOffset: 6, extentOffset: 3));
+      expect(result.selection,
+          const TextSelection(baseOffset: 6, extentOffset: 3));
     });
 
     test('leaves active IME composition untouched', () {
@@ -861,7 +862,8 @@ void main() {
         text: '1234',
         composing: TextRange(start: 2, end: 4),
       );
-      expect(formatter.formatEditUpdate(TextEditingValue.empty, composing), composing);
+      expect(formatter.formatEditUpdate(TextEditingValue.empty, composing),
+          composing);
     });
 
     TextEditingValue format(String text) => formatter.formatEditUpdate(
