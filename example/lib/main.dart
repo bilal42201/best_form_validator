@@ -113,6 +113,7 @@ class _ValidationShowcasePageState extends State<ValidationShowcasePage> {
 
   // Validation Result State
   String? _successMessage;
+  bool _hasValidated = false;
 
   // Available Cases
   final List<String> _cases = [
@@ -146,6 +147,7 @@ class _ValidationShowcasePageState extends State<ValidationShowcasePage> {
   void _onCaseChanged(String? newValue) {
     if (newValue != null && newValue != _selectedCase) {
       setState(() {
+        _hasValidated = false;
         _selectedCase = newValue;
         _textController.clear();
         _successMessage = null;
@@ -158,6 +160,7 @@ class _ValidationShowcasePageState extends State<ValidationShowcasePage> {
 
   // Run validation
   void _validate() {
+    _hasValidated = true;
     setState(() {
       _successMessage = null;
     });
@@ -187,6 +190,11 @@ class _ValidationShowcasePageState extends State<ValidationShowcasePage> {
             initialValue: currentLocale.languageCode,
             onSelected: (langCode) {
               MyApp.of(context)?.setLocale(Locale(langCode));
+              if (!_hasValidated) return;
+              // Wait for the MaterialApp builder to install the new locale.
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted && _hasValidated) _validate();
+              });
             },
             itemBuilder: (context) => _languages.entries.map((e) {
               return PopupMenuItem(value: e.key, child: Text(e.value));
