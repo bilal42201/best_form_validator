@@ -2,7 +2,7 @@ name: best_form_validator
 description: >-
   Flutter validators for email, international phone numbers, Unicode names,
   dates, passwords, credit cards and IBANs, with messages in 25 languages.
-version: 1.4.2
+version: 1.4.3
 homepage: https://github.com/greelogix/best_form_validator
 repository: https://github.com/greelogix/best_form_validator
 issue_tracker: https://github.com/greelogix/best_form_validator/issues

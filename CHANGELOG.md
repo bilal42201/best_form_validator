@@ -1,4 +1,4 @@
-## Unreleased
+## 1.4.3
 
 - Keep the selection in place when editing phone numbers and defer formatting during IME composition.
 
