@@ -269,6 +269,11 @@ class _ValidationShowcasePageState extends State<ValidationShowcasePage> {
                   padding: const EdgeInsets.all(24.0),
                   child: Form(
                     key: _formKey,
+                    onChanged: () {
+                      if (_successMessage != null) {
+                        setState(() => _successMessage = null);
+                      }
+                    },
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
