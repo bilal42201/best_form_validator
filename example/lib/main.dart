@@ -5,6 +5,34 @@ import 'package:flutter_localizations/flutter_localizations.dart'
 import 'package:material_ui/material_ui.dart';
 import 'package:best_form_validator/best_form_validator.dart';
 
+const _languages = <String, String>{
+  'en': 'English',
+  'es': 'Spanish',
+  'fr': 'French',
+  'de': 'German',
+  'ar': 'Arabic',
+  'ur': 'Urdu',
+  'hi': 'Hindi',
+  'zh': 'Chinese',
+  'pt': 'Portuguese',
+  'ru': 'Russian',
+  'it': 'Italian',
+  'tr': 'Turkish',
+  'ja': 'Japanese',
+  'ko': 'Korean',
+  'id': 'Indonesian',
+  'ms': 'Malay',
+  'th': 'Thai',
+  'vi': 'Vietnamese',
+  'nl': 'Dutch',
+  'sv': 'Swedish',
+  'no': 'Norwegian',
+  'fi': 'Finnish',
+  'da': 'Danish',
+  'el': 'Greek',
+  'fa': 'Persian',
+};
+
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const MyApp());
@@ -41,33 +69,7 @@ class MyAppState extends State<MyApp> {
         GlobalCupertinoLocalizations.delegate,
         FormLocalizations.delegate,
       ],
-      supportedLocales: const [
-        Locale('en'),
-        Locale('es'),
-        Locale('fr'),
-        Locale('de'),
-        Locale('ar'),
-        Locale('ur'),
-        Locale('hi'),
-        Locale('zh'),
-        Locale('pt'),
-        Locale('ru'),
-        Locale('it'),
-        Locale('tr'),
-        Locale('ja'),
-        Locale('ko'),
-        Locale('id'),
-        Locale('ms'),
-        Locale('th'),
-        Locale('vi'),
-        Locale('nl'),
-        Locale('sv'),
-        Locale('no'),
-        Locale('fi'),
-        Locale('da'),
-        Locale('el'),
-        Locale('fa'),
-      ],
+      supportedLocales: _languages.keys.map((code) => Locale(code)),
       builder: (context, child) {
         // Update the static validator locale whenever the app locale changes
         final locale = Localizations.localeOf(context);
@@ -134,17 +136,6 @@ class _ValidationShowcasePageState extends State<ValidationShowcasePage> {
     {'code': 'AE', 'name': 'UAE (+971)'},
   ];
 
-  final Map<String, String> _languages = {
-    'en': 'English',
-    'es': 'Spanish',
-    'fr': 'French',
-    'de': 'German',
-    'ar': 'Arabic',
-    'ur': 'Urdu',
-    'hi': 'Hindi',
-    'ru': 'Russian',
-  };
-
   @override
   void dispose() {
     _textController.dispose();
@@ -192,6 +183,8 @@ class _ValidationShowcasePageState extends State<ValidationShowcasePage> {
         actions: [
           PopupMenuButton<String>(
             icon: const Icon(Icons.language),
+            tooltip: 'Change validation language',
+            initialValue: currentLocale.languageCode,
             onSelected: (langCode) {
               MyApp.of(context)?.setLocale(Locale(langCode));
             },
