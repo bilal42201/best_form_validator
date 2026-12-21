@@ -1,46 +1,23 @@
-# Best Form Validator Example
+# Best Form Validator showcase
 
-This example demonstrates all the features of the `best_form_validator` package.
+Run the example from the repository root with Flutter installed.
 
-## Features Demonstrated
-
-1. **Registration Form** - Complete registration form with all validators
-2. **Login Form** - Simple login form with email and password validation
-3. **Individual Validators** - Test each validator separately with live feedback
-4. **Programmatic Validation** - Use validators in code without forms
-
-## Running the Example
-
-```bash
+```sh
 cd example
 flutter pub get
 flutter run
 ```
 
-## Examples Included
+## Try a validation case
 
-### 1. Registration Form
-- Name validation
-- Email validation
-- Phone validation with country selection
-- Password validation with strength requirements
-- Confirm password matching
-- Age validation (18+)
+1. Start with **Email Validation**. Enter `user@example.com` and press **VALIDATE CASE**. A success message appears.
+2. Remove the domain. Editing clears the old success message. Press **VALIDATE CASE** again to see the validation error.
+3. Use the language menu in the app bar and validate again to compare localized errors.
+4. Switch to **Phone Validation**. The input resets when you change cases. Select a country before validating a number.
 
-### 2. Login Form
-- Email validation
-- Password validation
-- Simple and clean UI
+The case selector also offers URL, password, name, age, date and time validation. The age example uses a minimum age of 18.
 
-### 3. Individual Validators
-- Test each validator independently
-- Live validation feedback
-- See error messages in real-time
-
-### 4. Programmatic Validation
-- Use validators without forms
-- Test multiple inputs programmatically
-- See validation results instantly
+The demo validates one field at a time. See [main.dart](lib/main.dart) for the validator selected by each case and the locale setup. Use sample data when trying the password field.
 
 ## Code Examples
 
